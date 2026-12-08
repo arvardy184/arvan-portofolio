@@ -23,9 +23,16 @@ export const siteProfile = {
   experience: baseProfile.experience,
   exploring: baseProfile.exploring,
   backgroundSummary:
-    "3+ years building production mobile apps. Interested in how interfaces connect to backend systems, and moving toward product and forward-deployed engineering.",
+    "3+ years of software engineering experience across production mobile applications, backend integrations, and operational software. Currently growing toward product engineering, with forward-deployed engineering as a longer-term direction.",
   educationAndAwards:
-    "Informatics Engineering at Universitas Brawijaya (3.91 GPA while working). 2nd place in Application Development at MAGE X.",
+    "Informatics Engineering, Universitas Brawijaya (2022–2026; GPA 3.91/4.00). 2nd place in Application Development at MAGE X (2024), Software Engineering Academy finalist at COMPFEST UI (2025), and top 10 finalist at the 4C National Game Development Competition (2023).",
+  // Proposed personal letter, for Arvan to review before merging.
+  letter: {
+    firstBefore: "I’m Arvan, a software engineer from Indonesia. I started with mobile apps, and these days most of my work is on ",
+    firstAfter: ". I’m also learning how to build beyond the app itself, from backend systems to applied AI.",
+    secondBefore: "This site is where I keep the things I make, photographs from ordinary days, and notes on what I’m learning. There’s also room for whatever I’ve been ",
+    secondAfter: " lately.",
+  },
   // Optional handwritten margin annotations authored by Arvan.
   // Kept empty until Arvan supplies genuine personal notes; pressing 'p' toggles them only when present.
   authorAnnotations: {
@@ -36,16 +43,16 @@ export const siteProfile = {
     {
       id: "okejek",
       number: 1,
-      text: "Mobile engineer at Okejek since Aug 2024. Mostly Flutter, backend integrations, and mentoring interns.",
+      text: "At Okejek since August 2024. Rebuilt the customer app in about three months and now coordinate a five-person engineering team while staying hands-on.",
       link: { label: "Workbench ↓", href: "#workbench" },
     },
     {
       id: "culture",
       number: 2,
-      text: "Music on Spotify, films on Letterboxd, books on StoryGraph, and longer notes on Substack.",
+      text: "My film diary is on Letterboxd. I also keep track of music, books, and longer writing elsewhere.",
       link: {
-        label: "Substack ↗",
-        href: "https://substack.com/@arvardy",
+        label: "Letterboxd ↗",
+        href: "https://letterboxd.com/arvardy/",
         external: true,
       },
     },
@@ -75,6 +82,7 @@ export const siteProfile = {
       href: "https://substack.com/@arvardy",
       external: true,
     },
+    { label: "Letterboxd", href: "https://letterboxd.com/arvardy/", external: true },
     contact.resume
       ? { label: "Résumé", href: contact.resume, external: true }
       : null,

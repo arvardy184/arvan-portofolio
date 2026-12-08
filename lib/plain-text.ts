@@ -39,18 +39,9 @@ export function renderPlainTextSite({
   }
 
   lines.push("ABOUT");
-  lines.push(
-    "  I'm Arvan, based in Indonesia. I build software, mostly mobile apps"
-  );
-  lines.push(
-    "  like Okejek, along with backend work and applied AI. Outside of work,"
-  );
-  lines.push(
-    "  this is where I keep photographs from ordinary days, notes on what"
-  );
-  lines.push(
-    "  I'm learning, and whatever I'm listening to or watching lately."
-  );
+  lines.push(`  ${siteProfile.letter.firstBefore}Okejek${siteProfile.letter.firstAfter}`);
+  lines.push("");
+  lines.push(`  ${siteProfile.letter.secondBefore}listening to or watching${siteProfile.letter.secondAfter}`);
   lines.push("");
 
   if (memories.length > 0) {

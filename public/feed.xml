@@ -1,13 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel>
         <title>Arvan Yudhistia — Software Engineer</title>
         <link>https://arvardy.netlify.app/</link>
         <description>A personal index of software projects, visual observations, and notes by Arvan Yudhistia, a software engineer from Indonesia.</description>
-        <lastBuildDate>Tue, 08 Dec 2026 06:38:53 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 07:48:31 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
         <copyright>Arvan Yudhistia</copyright>
+        <item>
+            <title><![CDATA[One container, one active shipment]]></title>
+            <link>https://arvardy.netlify.app/notes/one-container-one-active-shipment/</link>
+            <guid isPermaLink="false">https://arvardy.netlify.app/notes/one-container-one-active-shipment/</guid>
+            <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[A business rule in CargoFlow that belongs in the database, not just the interface.]]></description>
+            <content:encoded><![CDATA[<p>In CargoFlow, a container must not be assigned to two active shipments at the same time. A disabled button or an API check alone cannot guarantee this when two requests arrive concurrently.</p>
+<p>The demo handles container assignment using a database row lock inside a transaction. The same transaction records the business change and its audit history. Keeping these operations together makes the rule enforceable even when requests overlap.</p>
+<p>The project uses synthetic data; it is an engineering demonstration, not a running logistics business.</p>
+<p><a href="https://github.com/arvardy184/cargoflow">CargoFlow source and architecture notes</a></p>]]></content:encoded>
+        </item>
     </channel>
 </rss>
