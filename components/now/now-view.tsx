@@ -21,18 +21,39 @@ export function NowView({ initial }: { initial: NowData }) {
             </dt>
             <dd className="m-0 text-ink">
               {live.listening?.label ? (
-                live.listening.href ? (
-                  <a
-                    href={live.listening.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="prose-link"
-                  >
-                    {live.listening.label} ↗
-                  </a>
-                ) : (
-                  live.listening.label
-                )
+                <div className="flex items-center gap-3">
+                  {live.listening.artwork && (
+                    <img
+                      src={live.listening.artwork}
+                      alt={live.listening.album ?? live.listening.label}
+                      width={48}
+                      height={48}
+                      loading="lazy"
+                      className="h-12 w-12 shrink-0 rounded-lg border border-rule object-cover shadow-sm"
+                    />
+                  )}
+                  <div className="space-y-0.5">
+                    <div>
+                      {live.listening.href ? (
+                        <a
+                          href={live.listening.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="prose-link"
+                        >
+                          {live.listening.label} ↗
+                        </a>
+                      ) : (
+                        live.listening.label
+                      )}
+                    </div>
+                    {live.listening.album && (
+                      <div className="font-mono text-xs text-faint">
+                        {live.listening.album}
+                      </div>
+                    )}
+                  </div>
+                </div>
               ) : (
                 <span className="text-faint">Not connected right now.</span>
               )}

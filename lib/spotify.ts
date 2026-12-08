@@ -2,12 +2,15 @@ export type SpotifyTrackShape = {
   isPlaying: boolean;
   label: string;
   href?: string;
+  artwork?: string;
+  album?: string;
 };
 
 type SpotifyArtist = { name?: string };
 type SpotifyTrack = {
   name?: string;
   artists?: SpotifyArtist[];
+  album?: { name?: string; images?: Array<{ url?: string }> };
   external_urls?: { spotify?: string };
 };
 
@@ -30,10 +33,14 @@ function formatTrack(
     .filter(Boolean)
     .join(", ");
   const label = artists ? `${track.name} — ${artists}` : track.name;
+  const artwork = track.album?.images?.[0]?.url;
+  const album = track.album?.name;
   return {
     isPlaying,
     label,
     href: track.external_urls?.spotify,
+    ...(artwork ? { artwork } : {}),
+    ...(album ? { album } : {}),
   };
 }
 

@@ -54,6 +54,9 @@ def main() -> int:
     )
     video_id = (latest.get("videoId") or "").strip()
     href = f"https://music.youtube.com/watch?v={video_id}" if video_id else None
+    album = ((latest.get("album") or {}).get("name") or "").strip() or None
+    thumbnails = latest.get("thumbnails") or []
+    artwork = (thumbnails[-1].get("url") or "").strip() if thumbnails else None
 
     if not title:
         print("Latest history item has no title; skipping update.")
@@ -62,6 +65,8 @@ def main() -> int:
     payload = {
         "title": title,
         "artist": artists,
+        "album": album,
+        "artwork": artwork,
         "videoId": video_id,
         "href": href,
         "updatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),

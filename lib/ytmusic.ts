@@ -2,11 +2,15 @@ export type YtMusicTrackShape = {
   isPlaying: boolean;
   label: string;
   href?: string;
+  artwork?: string;
+  album?: string;
 };
 
 export type YtMusicGistPayload = {
   title?: string;
   artist?: string;
+  album?: string | null;
+  artwork?: string | null;
   videoId?: string;
   href?: string;
   updatedAt?: string;
@@ -28,6 +32,8 @@ export function shapeYtMusicPayload(
     (payload?.videoId?.trim()
       ? `https://music.youtube.com/watch?v=${encodeURIComponent(payload.videoId.trim())}`
       : undefined);
+  const artwork = payload?.artwork?.trim() || undefined;
+  const album = payload?.album?.trim() || undefined;
 
   let isPlaying = false;
   if (payload?.updatedAt) {
@@ -38,7 +44,13 @@ export function shapeYtMusicPayload(
     }
   }
 
-  return { isPlaying, label, href };
+  return {
+    isPlaying,
+    label,
+    href,
+    ...(artwork ? { artwork } : {}),
+    ...(album ? { album } : {}),
+  };
 }
 
 export async function fetchYtMusicFromGist(

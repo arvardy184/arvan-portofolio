@@ -2,6 +2,8 @@ export type NowItem = {
   label: string;
   href?: string;
   isPlaying?: boolean;
+  artwork?: string;
+  album?: string;
 };
 
 export type NowData = {
@@ -22,33 +24,59 @@ export function NowTrace({ data }: { data: NowData }) {
   return (
     <div className="mt-3.5 pt-3 border-t border-rule flex flex-wrap items-center gap-2 font-mono text-xs text-sub">
       {hasListening && data.listening && (
-        <div className="now-capsule inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-3 py-1 shadow-sm max-w-full">
-          <svg
-            className={[
-              "h-4 w-4 shrink-0 mini-vinyl-spin",
-              data.listening.isPlaying ? "" : "opacity-85",
-            ].join(" ")}
-            style={
-              data.listening.isPlaying
-                ? undefined
-                : { animationDuration: "11s" }
-            }
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="10.5" fill="var(--ink)" />
-            <circle
-              cx="12"
-              cy="12"
-              r="7"
-              stroke="var(--bg)"
-              strokeOpacity="0.25"
-              strokeWidth="0.8"
-            />
-            <circle cx="12" cy="12" r="3.2" fill="var(--orange)" />
-            <circle cx="12" cy="12" r="1" fill="var(--paper)" />
-          </svg>
+        <div
+          className="now-capsule inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-2.5 py-1 shadow-sm max-w-full"
+          title={data.listening.album ? `Album: ${data.listening.album}` : undefined}
+        >
+          {data.listening.artwork ? (
+            <span
+              className="relative inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center overflow-hidden rounded-full border-[2px] border-ink bg-ink mini-vinyl-spin"
+              style={
+                data.listening.isPlaying
+                  ? undefined
+                  : { animationDuration: "11s" }
+              }
+              aria-hidden="true"
+            >
+              <img
+                src={data.listening.artwork}
+                alt=""
+                width={22}
+                height={22}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute h-1.5 w-1.5 rounded-full border border-ink/70 bg-paper" />
+            </span>
+          ) : (
+            <svg
+              className={[
+                "h-[20px] w-[20px] shrink-0 mini-vinyl-spin",
+                data.listening.isPlaying ? "" : "opacity-85",
+              ].join(" ")}
+              style={
+                data.listening.isPlaying
+                  ? undefined
+                  : { animationDuration: "11s" }
+              }
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10.5" fill="var(--ink)" />
+              <circle
+                cx="12"
+                cy="12"
+                r="7"
+                stroke="var(--bg)"
+                strokeOpacity="0.25"
+                strokeWidth="0.8"
+              />
+              <circle cx="12" cy="12" r="3.2" fill="var(--orange)" />
+              <circle cx="12" cy="12" r="1" fill="var(--paper)" />
+            </svg>
+          )}
           <span className="text-faint shrink-0">
             {data.listening.isPlaying ? "Listening" : "Recently played"}
           </span>

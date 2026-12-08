@@ -14,6 +14,8 @@
 /out/
 
 # misc
+/.venv/
+browser.json
 .DS_Store
 *.pem
 .env.local
