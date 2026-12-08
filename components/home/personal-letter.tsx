@@ -45,8 +45,7 @@ export function PersonalLetter() {
     >
       <div className="font-sans font-normal text-[15.5px] leading-[1.74] space-y-3.5 text-ink">
         <p>
-          I&apos;m Arvan, based in Indonesia. I build software, mostly mobile
-          apps like{" "}
+          {siteProfile.letter.firstBefore}
           <button
             type="button"
             onClick={() => handleAnchorClick("okejek")}
@@ -59,12 +58,11 @@ export function PersonalLetter() {
             Okejek
             <sup className="font-mono text-[11px] text-orange ml-0.5">1</sup>
           </button>
-          , along with backend work and applied AI.
+          {siteProfile.letter.firstAfter}
         </p>
 
         <p>
-          Outside of work, this is where I keep photographs from ordinary days,
-          notes on what I&apos;m learning, and whatever I&apos;m{" "}
+          {siteProfile.letter.secondBefore}
           <button
             type="button"
             onClick={() => handleAnchorClick("culture")}
@@ -76,8 +74,8 @@ export function PersonalLetter() {
           >
             listening to or watching
             <sup className="font-mono text-[11px] text-faint ml-0.5">2</sup>
-          </button>{" "}
-          lately.
+          </button>
+          {siteProfile.letter.secondAfter}
         </p>
       </div>
 
