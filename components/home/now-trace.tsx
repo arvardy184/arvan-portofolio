@@ -25,9 +25,14 @@ export function NowTrace({ data }: { data: NowData }) {
         <div className="now-capsule inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-3 py-1 shadow-sm max-w-full">
           <svg
             className={[
-              "h-4 w-4 shrink-0",
-              data.listening.isPlaying ? "mini-vinyl-spin" : "",
+              "h-4 w-4 shrink-0 mini-vinyl-spin",
+              data.listening.isPlaying ? "" : "opacity-85",
             ].join(" ")}
+            style={
+              data.listening.isPlaying
+                ? undefined
+                : { animationDuration: "11s" }
+            }
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"

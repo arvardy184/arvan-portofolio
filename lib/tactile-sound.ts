@@ -68,6 +68,33 @@ export function playMechanicalClick(pitch = 880): void {
   }
 }
 
+/** First latch click when pulling the lamp cord past the switch threshold */
+export function playLampPullClick(): void {
+  playMechanicalClick(980);
+}
+
+/** Softer spring-return tick when releasing the lamp cord */
+export function playLampReleaseClack(): void {
+  const ctx = getContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(540, now);
+    osc.frequency.exponentialRampToValueAtTime(145, now + 0.036);
+    gain.gain.setValueAtTime(0.055, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.04);
+  } catch {
+    // Ignore Web Audio errors
+  }
+}
+
 export function playStampThump(): void {
   const ctx = getContext();
   if (!ctx) return;

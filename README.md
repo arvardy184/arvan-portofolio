@@ -30,17 +30,20 @@ npm run build      # velite + RSS feed + static export to ./out
 - Add markdown files in `content/notes/*.mdx` or `content/til/*.md` with frontmatter (`title`, `date`, optional `excerpt`, optional `draft: true`).
 - Running `npm run build` compiles collections via `velite` and updates `public/feed.xml`.
 
-## Live Spotify & Letterboxd Setup
+## Live YouTube Music, Spotify & Letterboxd Setup
 
-Copy `.env.example` to `.env.local` (for local Netlify Dev) and set the same variables in Netlify Site Settings:
+### YouTube Music (`ytmusicapi` → GitHub Actions → Gist)
+1. Locally run `pip install ytmusicapi && ytmusicapi browser` to generate `browser.json`.
+2. Create an unlisted GitHub Gist containing a file named `ytmusic-now.json` (`{}`).
+3. Add three GitHub Repository Secrets (`Settings → Secrets and variables → Actions`):
+   - `YTMUSIC_AUTH_JSON`: contents of `browser.json`
+   - `YTMUSIC_GIST_ID`: your Gist ID
+   - `GIST_TOKEN`: a GitHub personal access token with `gist` scope
+4. Run the **Sync YouTube Music Now Playing** workflow once (it also runs every 30 minutes automatically), then set `YTMUSIC_GIST_RAW_URL` in Netlify Site Settings (and `.env.local` for local dev) to the raw Gist URL (`https://gist.githubusercontent.com/<user>/<gist_id>/raw/ytmusic-now.json`).
 
-```bash
-SPOTIFY_CLIENT_ID=
-SPOTIFY_CLIENT_SECRET=
-SPOTIFY_REFRESH_TOKEN=
-```
+### Spotify (optional)
+If you also configure `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN`, `netlify/functions/now-playing.ts` checks Spotify first and falls back to YouTube Music.
 
-- Live playback is served by `netlify/functions/now-playing.ts` (`/.netlify/functions/now-playing`), falling back to recently played if nothing is playing.
 - Letterboxd watching trace is fetched at build time from `https://letterboxd.com/arvardy/rss/`. Missing credentials or network timeouts degrade silently and never fail the build.
 
 ## Deploy

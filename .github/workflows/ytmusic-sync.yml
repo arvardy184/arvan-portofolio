@@ -1,0 +1,26 @@
+name: Sync YouTube Music Now Playing
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ytmusicapi
+        run: pip install --quiet ytmusicapi
+
+      - name: Sync latest YouTube Music track to Gist
+        env:
+          YTMUSIC_AUTH_JSON: ${{ secrets.YTMUSIC_AUTH_JSON }}
+          YTMUSIC_GIST_ID: ${{ secrets.YTMUSIC_GIST_ID }}
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+        run: python scripts/sync-ytmusic.py
