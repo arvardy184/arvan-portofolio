@@ -24,19 +24,34 @@ export default async function HomePage() {
 
   return (
     <div className="relative mx-auto max-w-[920px] px-5 md:px-9 pt-6 md:pt-12 pb-16 md:pb-24">
-      <SiteHeader
-        initialNow={initialNow}
-        hasMemories={publishedMemories.length > 0}
-        isHome
-      />
+      <div className="settle-item settle-1">
+        <SiteHeader
+          initialNow={initialNow}
+          hasMemories={publishedMemories.length > 0}
+          isHome
+        />
+      </div>
 
       <MalangStamp />
 
       <main id="main-content">
-        <PersonalLetter />
-        <MemoriesScrapbook items={featuredMemories} />
-        <WorkbenchSection items={workbench} />
-        <CommonplaceSection notes={notes} tils={tils} />
+        <div className="settle-item settle-2">
+          <PersonalLetter />
+        </div>
+
+        {featuredMemories.length > 0 && (
+          <div className="settle-item settle-3">
+            <MemoriesScrapbook items={featuredMemories} />
+          </div>
+        )}
+
+        <div className="settle-item settle-4">
+          <WorkbenchSection items={workbench} />
+        </div>
+
+        <div className="settle-item settle-5">
+          <CommonplaceSection notes={notes} tils={tils} />
+        </div>
       </main>
 
       <SiteFooter />

@@ -3,6 +3,20 @@
 import { useEffect, useState } from "react";
 import { siteProfile } from "@/lib/profile";
 
+function InkStroke() {
+  return (
+    <svg
+      className="ink-stroke"
+      viewBox="0 0 100 6"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path className="base-line" d="M1 4.2 Q 50 2.5 99 4.4" />
+      <path className="draw-line" d="M1 4.2 Q 48 1.8 99 4.2" />
+    </svg>
+  );
+}
+
 export function PersonalLetter() {
   // Notes are ON by default on both desktop and mobile
   const [activeNote, setActiveNote] = useState<string | null>("okejek");
@@ -43,7 +57,7 @@ export function PersonalLetter() {
       aria-label="Introduction"
       className="grid grid-cols-1 gap-3.5 md:grid-cols-[minmax(0,540px)_260px] md:gap-12 md:items-start"
     >
-      <div className="font-sans font-normal text-[15.5px] leading-[1.74] space-y-3.5 text-ink">
+      <div className="font-sans font-normal text-[15.5px] leading-[1.76] space-y-3.5 text-ink">
         <p>
           I&apos;m Arvan, based in Indonesia. I build software, mostly mobile
           apps like{" "}
@@ -54,10 +68,11 @@ export function PersonalLetter() {
             aria-expanded={activeNote === "okejek"}
             aria-controls="sidenote-okejek"
             data-selected={effectiveDesktopActive === "okejek"}
-            className="prose-link bg-transparent border-0 p-0 font-inherit cursor-pointer"
+            className="ink-anchor bg-transparent border-0 p-0 font-inherit cursor-pointer"
           >
             Okejek
             <sup className="font-mono text-[11px] text-orange ml-0.5">1</sup>
+            <InkStroke />
           </button>
           , along with backend work and applied AI.
         </p>
@@ -72,16 +87,17 @@ export function PersonalLetter() {
             aria-expanded={activeNote === "culture"}
             aria-controls="sidenote-culture"
             data-selected={effectiveDesktopActive === "culture"}
-            className="prose-link bg-transparent border-0 p-0 font-inherit cursor-pointer"
+            className="ink-anchor bg-transparent border-0 p-0 font-inherit cursor-pointer"
           >
             listening to or watching
             <sup className="font-mono text-[11px] text-faint ml-0.5">2</sup>
+            <InkStroke />
           </button>{" "}
           lately.
         </p>
       </div>
 
-      {/* Unboxed editorial margin notes — zero left stripe, zero callout container */}
+      {/* Unboxed editorial margin notes with springy nudge */}
       <aside
         aria-label="Margin notes"
         className="space-y-3.5 font-sans text-xs leading-relaxed"
@@ -95,9 +111,11 @@ export function PersonalLetter() {
               key={note.id}
               id={`sidenote-${note.id}`}
               className={[
-                "items-start gap-2.5 transition-opacity duration-150",
+                "items-start gap-2.5 transition-all duration-200 ease-out",
                 isMobileOpen ? "flex" : "hidden md:flex",
-                isDesktopActive ? "md:opacity-100" : "md:opacity-80",
+                isDesktopActive
+                  ? "md:opacity-100 md:translate-x-1"
+                  : "md:opacity-75 md:translate-x-0",
               ].join(" ")}
             >
               <span

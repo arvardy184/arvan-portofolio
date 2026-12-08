@@ -6,6 +6,8 @@ import {
   Patrick_Hand,
   Silkscreen,
 } from "next/font/google";
+import { LampCord } from "@/components/theme/lamp-cord";
+import { PaperAtmosphere } from "@/components/theme/paper-atmosphere";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { contact, profile, site } from "@/data/collection";
 import "./globals.css";
@@ -113,7 +115,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <PaperAtmosphere />
+          <div className="relative z-10">
+            <LampCord />
+            {children}
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );
