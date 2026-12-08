@@ -1,28 +1,41 @@
+const typography = require("@tailwindcss/typography");
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  darkMode: "class",
+  content: [
+    "./app/**/*.{ts,tsx,mdx}",
+    "./components/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
+    "./content/**/*.{md,mdx}",
+  ],
   theme: {
-    // "rail" is where the identity frame becomes a fixed left rail.
-    screens: {
-      sm: "480px",
-      md: "768px",
-      rail: "1100px",
-      wide: "1440px",
-    },
     extend: {
       colors: {
-        bg: "#0A0A0A",
-        raised: "#141414",
-        ink: "#F5F5F5",
-        dim: "#A6A6A6",
-        rule: "#303030",
-        signal: "#FF2D20",
+        bg: "var(--bg)",
+        mat: "var(--mat)",
+        paper: "var(--paper)",
+        ink: "var(--ink)",
+        sub: "var(--sub)",
+        faint: "var(--faint)",
+        rule: "var(--rule)",
+        orange: "var(--orange)",
+        "orange-soft": "var(--orange-soft)",
       },
       fontFamily: {
-        sans: ["var(--font-display)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        pixel: ["var(--font-pixel)", "ui-monospace", "monospace"],
+        sans: [
+          "var(--font-sans)",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "sans-serif",
+        ],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "Consolas", "monospace"],
+        hand: ["var(--font-hand)", "cursive"],
       },
     },
   },
-  plugins: [],
+  plugins: [typography],
 };

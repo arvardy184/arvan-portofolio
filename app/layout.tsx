@@ -1,15 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
-import { Shell, type PaletteEntry } from "@/components/chrome/shell";
+import {
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  Lora,
+  Patrick_Hand,
+  Silkscreen,
+} from "next/font/google";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { contact, profile, site } from "@/data/collection";
-import { countFor, hasPage, views } from "@/lib/collection";
-import { fixturesEnabled, getCollection } from "@/lib/get-collection";
-import { getContactLinks } from "@/lib/contact";
 import "./globals.css";
 
-const display = Space_Grotesk({
+const pixel = Silkscreen({
   subsets: ["latin"],
-  variable: "--font-display",
+  weight: "400",
+  variable: "--font-pixel",
+  display: "swap",
+});
+
+const sans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const serif = Lora({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -20,11 +37,23 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const hand = Patrick_Hand({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-hand",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s — ${profile.name}` },
   description: site.description,
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": `${site.url}/feed.xml`,
+    },
+  },
   openGraph: {
     title: site.title,
     description: site.description,
@@ -32,7 +61,14 @@ export const metadata: Metadata = {
     siteName: profile.name,
     type: "website",
     locale: "en",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${profile.name}, personal index` }],
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${profile.name} — personal website`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -43,8 +79,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF6EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#131414" },
+  ],
   viewportFit: "cover",
 };
 
@@ -58,58 +96,24 @@ const personJsonLd = {
   sameAs: [contact.github, contact.linkedin].filter(Boolean),
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const data = getCollection();
-  const counts = Object.fromEntries(views.map((view) => [view.id, countFor(view.id, data)]));
-
-  const entries: PaletteEntry[] = [
-    ...data.works.map((item) => ({
-      id: item.id,
-      title: item.title,
-      code: item.code,
-      kind: "work project",
-      href: `/work/${item.id}/`,
-      mode: "route" as const,
-    })),
-    ...data.frames.map((item) => ({
-      id: item.id,
-      title: item.title,
-      code: item.code,
-      kind: "frame image",
-      href: `/frames/#${item.id}`,
-      mode: "hash" as const,
-    })),
-    ...data.notes.map((item) => {
-      const external = item.form === "external" && !!item.externalUrl;
-      return {
-        id: item.id,
-        title: item.title,
-        code: item.code,
-        kind: "note writing",
-        href: external ? item.externalUrl! : hasPage(item) ? `/notes/${item.id}/` : `/notes/#${item.id}`,
-        mode: external ? ("external" as const) : hasPage(item) ? ("route" as const) : ("hash" as const),
-      };
-    }),
-  ];
-
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable}`}>
-      <body className="font-sans">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${pixel.variable} ${sans.variable} ${serif.variable} ${mono.variable} ${hand.variable}`}
+    >
+      <body className="min-h-screen bg-bg font-sans text-ink">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <Shell
-          name={profile.name}
-          role={profile.role}
-          supporting={profile.supporting}
-          counts={counts}
-          links={getContactLinks()}
-          entries={entries}
-          fixtures={fixturesEnabled}
-        >
-          {children}
-        </Shell>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

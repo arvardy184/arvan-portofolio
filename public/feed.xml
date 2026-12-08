@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+    <channel>
+        <title>Arvan Yudhistia — Software Engineer</title>
+        <link>https://arvardy.netlify.app/</link>
+        <description>A personal index of software projects, visual observations, and notes by Arvan Yudhistia, a software engineer from Indonesia.</description>
+        <lastBuildDate>Tue, 08 Dec 2026 06:38:53 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en</language>
+        <copyright>Arvan Yudhistia</copyright>
+    </channel>
+</rss>

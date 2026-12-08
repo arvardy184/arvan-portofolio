@@ -32,8 +32,19 @@ type Base = {
   fixture?: boolean;
 };
 
+export type WorkbenchCategory = "work" | "research" | "experiment";
+
+export type WorkbenchStage =
+  | "Production"
+  | "Shipped"
+  | "Research"
+  | "Experiment"
+  | "Archived";
+
 export type WorkItem = Base & {
   kind: "work";
+  category?: WorkbenchCategory;
+  stageLabel?: WorkbenchStage;
   /** Short word set large on the plate while no screenshot exists. */
   mark: string;
   role: string;
@@ -143,6 +154,8 @@ export const works: WorkItem[] = [
   {
     id: "okejek",
     kind: "work",
+    category: "work",
+    stageLabel: "Production",
     status: "published",
     title: "Okejek",
     mark: "Okejek",
@@ -150,14 +163,14 @@ export const works: WorkItem[] = [
     employer: "PT Okejek Kreasi Indonesia",
     period: "August 2024 – Present",
     summary:
-      "A production multi-service mobile application spanning transportation, delivery, marketplace functionality, maps, and real-time communication.",
+      "Ride-hailing, food delivery, and marketplace mobile app.",
     body: [
-      "I rebuilt the app from an incomplete handover, reintegrated it with the existing backend APIs, and improved the architecture so the codebase could keep growing. The MVP reached production in approximately three months.",
-      "Since then the work has been investigating production issues, coordinating technical work, reviewing code, and mentoring three interns.",
+      "Took over the mobile codebase from a partial handover and shipped a working rebuild to production in about three months.",
+      "Day-to-day work covers production bugs, API and WebSocket integrations, code reviews, and mentoring three interns.",
     ],
     detail: {
-      title: "A real-time bug worth keeping",
-      body: "A stuttering real-time feature was traced to incorrect pairing-ID usage between mobile and backend. Correcting the identifier usage and coordinating the backend integration improved smoothness and reliability.",
+      title: "Fixing a real-time socket stutter",
+      body: "A real-time feature kept stuttering in production. It came down to a mismatched pairing ID between the mobile app and the backend. Once both sides used the same ID, live updates ran smoothly.",
     },
     technologies: [
       "Flutter",
@@ -187,7 +200,7 @@ export const works: WorkItem[] = [
     employer: "PT Inovasi Solusindo Sukses",
     period: "October 2023 – January 2025",
     summary:
-      "An Android application supporting document and certification workflows.",
+      "Android app for internal ISO documents and certification workflows.",
     body: [],
     technologies: ["Kotlin", "Jetpack Compose", "Room Database", "REST API"],
     media: [],
@@ -204,7 +217,7 @@ export const works: WorkItem[] = [
     employer: "PT Putra Kencana",
     period: "July 2023 – February 2024",
     summary:
-      "A Flutter application involving geolocation, leave, overtime, expenses, and approval workflows.",
+      "Flutter app for employee attendance, leave, overtime, and expense approvals.",
     body: [],
     technologies: ["Flutter", "Dart", "Geolocation", "Firebase", "Google Maps"],
     media: [],

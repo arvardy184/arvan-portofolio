@@ -10,6 +10,7 @@
 /.next/
 /.next-verify/
 /.qa/
+/.velite/
 /out/
 
 # misc

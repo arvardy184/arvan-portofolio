@@ -2,22 +2,19 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="max-w-[44rem] pt-10 md:pt-14">
-      <p className="meta">404</p>
-      <h1 className="mt-4 text-[2.25rem] font-medium leading-[1] tracking-[-0.04em] md:text-[3.25rem]">
-        Nothing is filed at this address.
+    <main className="mx-auto max-w-[920px] px-5 md:px-9 pt-14 pb-24">
+      <p className="font-mono text-xs text-faint">404</p>
+      <h1 className="mt-3 font-serif text-2xl font-medium text-ink">
+        Nothing here at this address.
       </h1>
-      <p className="mt-4 max-w-[44ch] text-dim">
-        The entry may have moved or never existed. Everything that does exist is on the index.
+      <p className="mt-3 max-w-[44ch] text-sm text-sub leading-relaxed">
+        This page may have moved or does not exist.
       </p>
       <p className="mt-6">
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center underline decoration-rule underline-offset-4 hover:decoration-ink"
-        >
-          Go to the index
+        <Link href="/" className="prose-link font-mono text-xs">
+          ← Back home
         </Link>
       </p>
-    </div>
+    </main>
   );
 }
