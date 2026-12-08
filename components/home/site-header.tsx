@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MalangClock } from "@/components/eggs/malang-clock";
 import { NowTrace, type NowData } from "@/components/home/now-trace";
 import { useNow } from "@/components/home/use-now";
+import { SoundToggle } from "@/components/theme/sound-toggle";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { siteProfile } from "@/lib/profile";
 
@@ -36,9 +37,10 @@ export function SiteHeader({
           </Link>
         )}
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <MalangClock />
           <ThemeToggle />
+          <SoundToggle />
         </div>
       </div>
 

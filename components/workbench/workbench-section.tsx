@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { WorkItem } from "@/data/collection";
 import { siteProfile } from "@/lib/profile";
+import { playMechanicalClick } from "@/lib/tactile-sound";
 
 export function WorkbenchSection({ items }: { items: WorkItem[] }) {
   // Lead item starts open so visitors immediately see one real engineering story;
@@ -15,6 +16,7 @@ export function WorkbenchSection({ items }: { items: WorkItem[] }) {
   if (items.length === 0) return null;
 
   function toggleRow(id: string) {
+    playMechanicalClick(840);
     setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
   }
 

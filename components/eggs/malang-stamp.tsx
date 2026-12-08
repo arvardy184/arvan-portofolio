@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { playStampThump } from "@/lib/tactile-sound";
 
 const SECRET = "malang";
 
@@ -44,7 +45,10 @@ export function MalangStamp() {
       <button
         key={`desktop-stamp-${stampCount}`}
         type="button"
-        onClick={() => setStampCount((c) => c + 1)}
+        onClick={() => {
+          playStampThump();
+          setStampCount((c) => c + 1);
+        }}
         aria-label="Malang postmark stamp"
         title="Click to re-stamp"
         className="stamp-trigger stamp-thud hidden md:flex absolute top-14 right-20 z-20 h-24 w-24 flex-col items-center justify-center rounded-full bg-orange-soft p-2 text-center font-mono text-xs text-orange cursor-pointer border-0"
@@ -82,7 +86,10 @@ export function MalangStamp() {
       <button
         key={`mobile-stamp-${stampCount}`}
         type="button"
-        onClick={() => setStampCount((c) => c + 1)}
+        onClick={() => {
+          playStampThump();
+          setStampCount((c) => c + 1);
+        }}
         aria-label="Malang postmark stamp"
         className="stamp-thud md:hidden mb-4 flex w-fit items-center gap-2 rounded-full border border-dashed border-orange bg-orange-soft px-3.5 py-1 font-mono text-xs text-orange cursor-pointer"
       >

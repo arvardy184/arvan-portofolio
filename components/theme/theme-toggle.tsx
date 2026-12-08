@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import { playMechanicalClick } from "@/lib/tactile-sound";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -27,7 +28,10 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={() => {
+        playMechanicalClick(760);
+        setTheme(isDark ? "light" : "dark");
+      }}
       className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper px-2.5 py-1 font-mono text-xs text-ink hover:border-orange transition-colors cursor-pointer"
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-pressed={isDark}

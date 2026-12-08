@@ -7,6 +7,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useTheme } from "next-themes";
+import { playMechanicalClick } from "@/lib/tactile-sound";
 
 const BASE_HEIGHT = 44;
 const MAX_PULL = 44;
@@ -25,6 +26,7 @@ export function LampCord() {
   }, []);
 
   function flipTheme() {
+    playMechanicalClick(720);
     const isDark = resolvedTheme === "dark";
     setTheme(isDark ? "light" : "dark");
   }

@@ -3,6 +3,7 @@
 import { useState, type PointerEvent as ReactPointerEvent } from "react";
 import type { MemoryItem } from "@/data/memories";
 import { formatMemoryDate } from "@/lib/memories";
+import { playPaperBrush } from "@/lib/tactile-sound";
 
 type MemoryPrintProps = {
   item: MemoryItem;
@@ -136,6 +137,7 @@ export function MemoryPrint({
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
+                    playPaperBrush();
                     setFlipped(true);
                   }}
                   aria-label={`Flip ${item.caption} to read the back`}
@@ -161,6 +163,7 @@ export function MemoryPrint({
                   tabIndex={flipped ? 0 : -1}
                   onClick={(e) => {
                     e.stopPropagation();
+                    playPaperBrush();
                     setFlipped(false);
                   }}
                   aria-label={`Flip ${item.caption} back to front`}

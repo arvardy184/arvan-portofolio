@@ -50,7 +50,11 @@ export default async function HomePage() {
         </div>
 
         <div className="settle-item settle-5">
-          <CommonplaceSection notes={notes} tils={tils} />
+          <CommonplaceSection
+            notes={notes}
+            tils={tils}
+            initialNow={initialNow}
+          />
         </div>
       </main>
 
